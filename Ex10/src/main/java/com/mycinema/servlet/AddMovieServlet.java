@@ -16,7 +16,6 @@ public class AddMovieServlet extends HttpServlet {
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
         resp.setHeader("Cache-Control", "no-store");
-        req.setAttribute("categories", new CategoryDao().selectAll());
         req.getRequestDispatcher("/WEB-INF/add.jsp").forward(req, resp);
     }
 

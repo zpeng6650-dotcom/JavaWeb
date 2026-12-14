@@ -15,6 +15,7 @@
     <a href="${base}/movies">电影首页</a>
     <a href="${base}/addMovie">添加电影</a>
     <div class="account">
+        <span class="online">在线人数　${applicationScope.onlineCount.get()} 人</span>
         <c:choose>
             <c:when test="${not empty sessionScope.user}">
                 <form method="post" action="${base}/logout"><button>退出登录</button></form>

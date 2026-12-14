@@ -17,7 +17,11 @@ public class MovieServlet extends HttpServlet {
         List<Movie> movies = new MovieDao().selectAll();
         movies.removeIf(m -> !m.getTitle().contains(q) && !m.getDirector().contains(q));
         Map<Integer, String> names = new HashMap<>();
-        for (Category c : new CategoryDao().selectAll()) names.put(c.getId(), c.getName());
+        var categories = (List<?>) getServletContext().getAttribute("categories");
+        for (Object item : categories) {
+            Category c = (Category) item;
+            names.put(c.getId(), c.getName());
+        }
         req.setAttribute("categories", names);
         req.setAttribute("movies", movies);
         req.setAttribute("q", q);

@@ -3,6 +3,14 @@ package com.mycinema.util;
 import java.sql.*;
 
 public final class DBUtil {
+    static {
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+        } catch (ClassNotFoundException e) {
+            throw new ExceptionInInitializerError(e);
+        }
+    }
+
     private DBUtil() {}
 
     public static Connection getConnection() throws SQLException {

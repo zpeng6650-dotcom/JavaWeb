@@ -1,0 +1,9 @@
+MyCinema 电影管理系统
+使用 JDK 17、Maven、Tomcat 10.1 和 MySQL 8。用 IDEA 打开 Ex10 下的 pom.xml。
+沿用课程实验八的 MyCinema 数据库，需有 Category、Movie、User 三张表。
+在 Tomcat 进程环境中设置 MYCINEMA_USER 和 MYCINEMA_PASSWORD，分别对应本机数据库用户名和密码。
+默认连接 localhost:3306/MyCinema，其他地址可设置 MYCINEMA_URL 为对应的 JDBC URL。
+在 Ex10 目录运行 mvn clean package，将 target/mycinema.war 放入 Tomcat 的 webapps 后启动。
+用浏览器访问 http://localhost:8080/mycinema/ 。如果修改了 Tomcat 端口，请替换 8080。
+开发时也可在 IDEA 中配置 Tomcat 10.1，部署 war exploded，应用路径设为 /mycinema。
+仅限本地课程实验。不要把数据库连接凭据写入源码或提交到仓库。
